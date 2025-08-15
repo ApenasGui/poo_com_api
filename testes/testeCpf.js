@@ -6,7 +6,8 @@ const cliente01 = {
     nome: 'testando som',
     clientCpf: "0000000000",
     clientEmail: 'emailteste666@gmail.com',
-    passwordSemhash: 'Testesenha09'
+    passwordSemhash: 'Testesenha09',
+    passwordComHash: ''
 }
 const regex1 = /\d/
 const regex = /^(?=.*[A-Z])(?=.*\d).{8,}$/
@@ -43,13 +44,20 @@ function validarSenha(senhazinha) {
     } else {
         bcrypt.hash(senhazinha, salt).then(function(hash){
             console.log("hash gerado", hash)
-            return hash
+            return cliente01.passwordComHash = hash
         })
         .catch(err => console.error(err))
     }
+}
+
+function compararSenhas(senhaUser, hash) {
+    bcrypt.compare(senhaUser, hash).then(function(result){
+        return console.log('As senhas batem!')
+    }) .catch(err => console.log(err))
 }
 
 validarNome(cliente01.nome)
 validarCpf(cliente01.clientCpf)
 validarEmail(cliente01.clientEmail)
 validarSenha(cliente01.passwordSemhash)
+compararSenhas("654987asd", cliente01.passwordComHash)
